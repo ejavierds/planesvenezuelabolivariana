@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { getSiteUrl } from "@/lib/siteUrl";
+import { CREATOR_LINKTREE_URL, getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -19,15 +19,17 @@ const inter = Inter({
 });
 
 const siteUrl = getSiteUrl();
+const canonicalUrl = `${siteUrl}/`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(canonicalUrl),
   title: {
     default: "Venezuela Planificada en Revolución | Atlas Estratégico Dual (2025–2036)",
     template: "%s | Venezuela Planificada en Revolución",
   },
   description:
-    "Atlas Estratégico Dual interactivo sobre la Ley Orgánica del Plan de la Patria de las 7 Grandes Transformaciones (2025–2031) y el Plan Venezuela Renace (2026–2036). Datos verificados, gráficos SVG, centro documental oficial y laboratorio integrador.",
+    "Atlas Estratégico Dual interactivo sobre la Ley Orgánica del Plan de la Patria de las 7 Grandes Transformaciones (2025–2031) y el Plan Venezuela Renace (2026–2036). Datos verificados, gráficos interactivos, centro documental oficial y laboratorio integrador.",
+  applicationName: "Venezuela Planificada en Revolución",
   keywords: [
     "Venezuela Planificada en Revolución",
     "Plan de la Patria 7T",
@@ -36,26 +38,69 @@ export const metadata: Metadata = {
     "Política Pública Venezuela",
     "Reconstrucción Venezuela 2026-2036",
   ],
-  authors: [{ name: "@ejavierds" }],
+  authors: [{ name: "@ejavierds", url: CREATOR_LINKTREE_URL }],
+  creator: "@ejavierds",
+  publisher: "Venezuela Planificada en Revolución",
+  alternates: {
+    canonical: canonicalUrl,
+    languages: {
+      "es-VE": canonicalUrl,
+      "en-US": canonicalUrl,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "es_VE",
     alternateLocale: ["en_US"],
-    url: siteUrl,
+    url: canonicalUrl,
     siteName: "Venezuela Planificada en Revolución",
     title: "Venezuela Planificada en Revolución — Atlas Estratégico Dual",
     description:
-      "Explora la Ley Orgánica del Plan de la Patria 7T (2025–2031) y el Plan Venezuela Renace (2026–2036) en un portal cívico interactivo con visor documental oficial.",
+      "Explora la Ley Orgánica del Plan de la Patria 7T (2025–2031) y el Plan Venezuela Renace (2026–2036): metas verificadas, proyecciones 2025–2036, laboratorio 7×4 y centro documental PDF.",
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Venezuela Planificada en Revolución — Atlas Estratégico Dual: Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036)",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venezuela Planificada en Revolución",
+    site: "@ejavierds",
+    creator: "@ejavierds",
+    title: "Venezuela Planificada en Revolución | Atlas Estratégico Dual",
     description:
-      "Atlas Estratégico Dual: Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036).",
+      "Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036): KPIs verificados, matriz de convergencia 7×4, proyecciones macro y PDFs oficiales.",
+    images: [
+      {
+        url: `${siteUrl}/twitter-image`,
+        width: 1200,
+        height: 630,
+        alt: "Venezuela Planificada en Revolución — Tarjeta de Metadatos Social",
+      },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Venezuela Planificada",
+    statusBarStyle: "default",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  other: {
+    "og:see_also": CREATOR_LINKTREE_URL,
   },
 };
 
@@ -98,16 +143,21 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
-        url: siteUrl,
+        url: canonicalUrl,
         name: "Venezuela Planificada en Revolución",
         description:
           "Atlas Estratégico Dual: Ley Orgánica del Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036)",
         inLanguage: ["es", "en"],
+        creator: {
+          "@type": "Person",
+          name: "@ejavierds",
+          url: CREATOR_LINKTREE_URL,
+        },
       },
       {
         "@type": "GovernmentService",
         "@id": `${siteUrl}/#service`,
-        name: "Atlas Cívico de Planificación Estratégica de Venezuela",
+        name: "Portal de Planificación Estratégica de Venezuela",
         serviceType: "Información pública sobre planificación nacional y desarrollo socioeconómico",
         areaServed: {
           "@type": "Country",
@@ -115,9 +165,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         },
         audience: {
           "@type": "Audience",
-          audienceType: "Ciudadanía, Comunas, Academia, Diáspora, Emprendedores, Inversionistas y Organismos Multilaterales",
+          audienceType:
+            "Ciudadanía, Comunas, Academia, Diáspora, Emprendedores, Inversionistas y Organismos Multilaterales",
         },
-        url: siteUrl,
+        url: canonicalUrl,
       },
     ],
   };

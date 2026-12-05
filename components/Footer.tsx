@@ -3,6 +3,7 @@
 import { OFFICIAL_DOCUMENTS } from "@/data/documents";
 import { DICTIONARY, type Language } from "@/data/i18n";
 import type { LegalSectionId } from "@/data/legal";
+import { CREATOR_LINKTREE_URL } from "@/lib/siteUrl";
 import { ExternalLink, FileText } from "lucide-react";
 
 interface FooterProps {
@@ -99,7 +100,18 @@ export function Footer({ lang, onOpenDocs, onOpenLegal }: FooterProps) {
 
         <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slateSubtle dark:border-slate-800 dark:text-slate-400 sm:flex-row sm:items-center">
           <span>{dict.footerRights}</span>
-          <span className="font-semibold text-slateInk dark:text-slate-200">{dict.footerCredit}</span>
+          <span className="font-semibold text-slateInk dark:text-slate-200">
+            {lang === "es" ? "Diseñado por " : "Designed by "}
+            <a
+              href={CREATOR_LINKTREE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-renace underline decoration-renace/40 underline-offset-4 transition hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-renace rounded dark:text-sky-400 dark:hover:text-sky-300"
+            >
+              @ejavierds
+            </a>
+            {lang === "es" ? " y potenciado con IA" : " and powered by AI"}
+          </span>
         </div>
       </div>
     </footer>

@@ -1,8 +1,10 @@
+export const PRODUCTION_SITE_URL = "https://planesvenezuelabolivariana.vercel.app";
+export const CREATOR_LINKTREE_URL = "https://linktr.ee/ejavierds";
 export const GITHUB_REPO_URL = "https://github.com/ejavierds/planesvenezuelabolivariana";
 
 /**
- * Resolves the canonical site URL across local development, GitHub Actions,
- * Vercel Preview deployments (VERCEL_URL), and Vercel Production (VERCEL_PROJECT_PRODUCTION_URL).
+ * Resolves the canonical production URL for Open Graph, Twitter Cards, sitemap,
+ * robots.txt, and JSON-LD metadata.
  */
 export function getSiteUrl(): string {
   const custom = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -10,15 +12,5 @@ export function getSiteUrl(): string {
     return custom.replace(/\/+$/, "");
   }
 
-  const prodHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (prodHost) {
-    return `https://${prodHost.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-
-  const previewHost = process.env.VERCEL_URL?.trim();
-  if (previewHost) {
-    return `https://${previewHost.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-
-  return "https://planesvenezuelabolivariana.vercel.app";
+  return PRODUCTION_SITE_URL;
 }
