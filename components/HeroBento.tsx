@@ -149,7 +149,7 @@ export function HeroBento({ lang, onSelectView, onOpenDoc }: HeroBentoProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-slateSubtle hover:text-slateInk dark:text-slate-300 dark:hover:text-white"
                   >
-                    <span>Google Drive</span>
+                    <span>{lang === "es" ? "Abrir / Descargar PDF" : "Open / Download PDF"}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </div>

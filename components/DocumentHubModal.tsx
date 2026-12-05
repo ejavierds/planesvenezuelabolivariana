@@ -69,8 +69,8 @@ export function DocumentHubModal({ isOpen, initialDocId, lang, onClose }: Docume
               className="mt-1.5 font-display text-lg font-extrabold text-slateInk dark:text-white sm:text-xl"
             >
               {lang === "es"
-                ? "Centro Documental Oficial (Google Drive PDF)"
-                : "Official Document Hub (Google Drive PDF)"}
+                ? "Centro Documental Oficial (PDF)"
+                : "Official Document Hub (PDF)"}
             </h2>
           </div>
 
@@ -202,8 +202,8 @@ export function DocumentHubModal({ isOpen, initialDocId, lang, onClose }: Docume
                 <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
                   {lang === "es"
-                    ? "Si tu navegador o extensión bloquea iframes de terceros, utiliza el botón 'Abrir / Descargar en Google Drive' para leer el documento completo."
-                    : "If your browser or privacy extension blocks third-party iframes, use 'Open / Download on Google Drive' to inspect the full PDF."}
+                    ? "Si tu navegador o extensión bloquea iframes de terceros, utiliza el botón 'Abrir / Descargar PDF oficial' para leer el documento completo."
+                    : "If your browser or privacy extension blocks third-party iframes, use 'Open / Download official PDF' to inspect the full document."}
                 </span>
               </div>
 
@@ -216,8 +216,8 @@ export function DocumentHubModal({ isOpen, initialDocId, lang, onClose }: Docume
                     <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-300 border-t-renace dark:border-slate-700 dark:border-t-sky-400" />
                     <p className="text-xs font-semibold text-slateSubtle dark:text-slate-300">
                       {lang === "es"
-                        ? "Cargando vista previa segura desde Google Drive..."
-                        : "Loading secure preview from Google Drive..."}
+                        ? "Cargando vista previa del documento oficial..."
+                        : "Loading official document preview..."}
                     </p>
                   </div>
                 ) : null}

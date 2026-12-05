@@ -41,8 +41,8 @@ export function AccessibilityBar({
           <span className="inline-block h-2 w-2 rounded-full bg-synergy dark:bg-emerald-400" aria-hidden="true" />
           <span className="font-medium">
             {lang === "es"
-              ? "Atlas Cívico WCAG 2.1 AAA · Lectura universal sin fatiga"
-              : "WCAG 2.1 AAA Civic Atlas · Low-strain universal reading"}
+              ? "Preferencias de lectura y contraste"
+              : "Reading & contrast preferences"}
           </span>
         </div>
 

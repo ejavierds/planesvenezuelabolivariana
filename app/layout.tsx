@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { GITHUB_REPO_URL, getSiteUrl } from "@/lib/siteUrl";
+import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "Política Pública Venezuela",
     "Reconstrucción Venezuela 2026-2036",
   ],
-  authors: [{ name: "@ejavierds", url: GITHUB_REPO_URL }],
+  authors: [{ name: "@ejavierds" }],
   openGraph: {
     type: "website",
     locale: "es_VE",

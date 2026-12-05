@@ -2,6 +2,7 @@
 
 import type { OfficialDocument } from "@/data/documents";
 import type { AudienceProfile, Language, ViewMode } from "@/data/i18n";
+import type { LegalSectionId } from "@/data/legal";
 import { useEffect, useState } from "react";
 import { AccessibilityBar, type FontScale } from "./AccessibilityBar";
 import { AudienceFilter } from "./AudienceFilter";
@@ -10,6 +11,7 @@ import { Footer } from "./Footer";
 import { GlobalSearchModal } from "./GlobalSearchModal";
 import { HeroBento } from "./HeroBento";
 import { IntegrationLab } from "./IntegrationLab";
+import { LegalModal } from "./LegalModal";
 import { NavbarDual } from "./NavbarDual";
 import { Plan7TExplorer } from "./Plan7TExplorer";
 import { RenaceDashboard } from "./RenaceDashboard";
@@ -22,6 +24,8 @@ export function AtlasPortal() {
   const [docsOpen, setDocsOpen] = useState(false);
   const [initialDocId, setInitialDocId] = useState<OfficialDocument["id"] | undefined>(undefined);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalSectionId>("terms");
 
   const [isDark, setIsDark] = useState(false);
   const [fontScale, setFontScale] = useState<FontScale>("md");
@@ -97,6 +101,11 @@ export function AtlasPortal() {
   const handleOpenDocs = (docId?: OfficialDocument["id"]) => {
     setInitialDocId(docId);
     setDocsOpen(true);
+  };
+
+  const handleOpenLegal = (tab: LegalSectionId) => {
+    setLegalTab(tab);
+    setLegalOpen(true);
   };
 
   return (
@@ -188,7 +197,11 @@ export function AtlasPortal() {
         ) : null}
       </main>
 
-      <Footer lang={lang} onOpenDocs={() => handleOpenDocs()} />
+      <Footer
+        lang={lang}
+        onOpenDocs={() => handleOpenDocs()}
+        onOpenLegal={handleOpenLegal}
+      />
 
       <DocumentHubModal
         isOpen={docsOpen}
@@ -202,6 +215,14 @@ export function AtlasPortal() {
         lang={lang}
         onClose={() => setSearchOpen(false)}
         onSelectView={handleChangeView}
+      />
+
+      <LegalModal
+        isOpen={legalOpen}
+        initialTab={legalTab}
+        lang={lang}
+        onClose={() => setLegalOpen(false)}
+        onOpenDocs={() => handleOpenDocs()}
       />
     </div>
   );

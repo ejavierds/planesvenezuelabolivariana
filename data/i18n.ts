@@ -227,7 +227,7 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     footerSources: "Fuentes Oficiales Primarias",
     closeLabel: "Cerrar",
     readHere: "Leer aquí (Visor rápido)",
-    openDrive: "Abrir / Descargar en Google Drive",
+    openDrive: "Abrir / Descargar PDF oficial",
   },
   en: {
     portalTitle: "Venezuela Planificada en Revolución",
@@ -261,7 +261,7 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     footerSources: "Primary Official Sources",
     closeLabel: "Close",
     readHere: "Read here (Quick Viewer)",
-    openDrive: "Open / Download in Google Drive",
+    openDrive: "Open / Download official PDF",
   },
 };
 

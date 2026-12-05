@@ -58,7 +58,7 @@ export default function OpengraphImage() {
               color: "#475569",
             }}
           >
-            <span>WCAG 2.1 AAA</span>
+            <span>PLANIFICACIÓN 2025–2036</span>
             <span>·</span>
             <span>DATOS VERIFICADOS</span>
           </div>
