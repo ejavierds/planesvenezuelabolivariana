@@ -1,6 +1,7 @@
 "use client";
 
-import { DICTIONARY, GLOSSARY, type Language, type ViewMode } from "@/data/i18n";
+import { GLOSSARY_ENTRIES } from "@/data/glossary";
+import { DICTIONARY, type Language, type ViewMode } from "@/data/i18n";
 import { CONVERGENCE_MATRIX_7X4, STRATEGIC_SYNERGIES, STRATEGIC_TENSIONS } from "@/data/integration";
 import { MOTORES_PRODUCTIVOS, TRANSFORMATIONS_7T } from "@/data/plan7t";
 import { RENACE_PILLARS, RENACE_RISKS, STRATEGIC_ASSETS } from "@/data/venezuelaRenace";
@@ -10,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 interface SearchResultItem {
   id: string;
   targetView: ViewMode;
+  glossaryTerm?: string;
   badgeEs: string;
   badgeEn: string;
   titleEs: string;
@@ -23,9 +25,16 @@ interface GlobalSearchModalProps {
   lang: Language;
   onClose: () => void;
   onSelectView: (view: ViewMode) => void;
+  onOpenGlossary: (term?: string) => void;
 }
 
-export function GlobalSearchModal({ isOpen, lang, onClose, onSelectView }: GlobalSearchModalProps) {
+export function GlobalSearchModal({
+  isOpen,
+  lang,
+  onClose,
+  onSelectView,
+  onOpenGlossary,
+}: GlobalSearchModalProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const dict = DICTIONARY[lang];
@@ -163,23 +172,32 @@ export function GlobalSearchModal({ isOpen, lang, onClose, onSelectView }: Globa
       });
     }
 
-    for (const key of Object.keys(GLOSSARY)) {
-      const entry = GLOSSARY[key];
-      if (!entry) continue;
+    for (const entry of GLOSSARY_ENTRIES) {
       items.push({
-        id: `gloss-${entry.term}`,
+        id: `gloss-${entry.id}`,
         targetView: "dual",
-        badgeEs: "Glosario Técnico",
-        badgeEn: "Technical Glossary",
-        titleEs: `${entry.term} — ${entry.fullEs}`,
-        titleEn: `${entry.term} — ${entry.fullEn}`,
-        snippetEs: entry.descEs,
-        snippetEn: entry.descEn,
+        glossaryTerm: lang === "es" ? entry.termEs : entry.termEn,
+        badgeEs:
+          entry.category === "acronym"
+            ? "Glosario · Acrónimo"
+            : entry.category === "term"
+              ? "Glosario · Término Técnico"
+              : "Glosario · Vocablo",
+        badgeEn:
+          entry.category === "acronym"
+            ? "Glossary · Acronym"
+            : entry.category === "term"
+              ? "Glossary · Technical Term"
+              : "Glossary · Civic Term",
+        titleEs: `${entry.termEs} — ${entry.subtitleEs}`,
+        titleEn: `${entry.termEn} — ${entry.subtitleEn}`,
+        snippetEs: entry.definitionEs,
+        snippetEn: entry.definitionEn,
       });
     }
 
     return items;
-  }, []);
+  }, [lang]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -248,8 +266,13 @@ export function GlobalSearchModal({ isOpen, lang, onClose, onSelectView }: Globa
                     <button
                       type="button"
                       onClick={() => {
-                        onSelectView(item.targetView);
-                        onClose();
+                        if (item.glossaryTerm) {
+                          onClose();
+                          onOpenGlossary(item.glossaryTerm);
+                        } else {
+                          onSelectView(item.targetView);
+                          onClose();
+                        }
                       }}
                       className="flex w-full items-start justify-between gap-3 rounded-xl border border-transparent p-3 text-left transition hover:border-slate-200 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-renace dark:hover:border-slate-700 dark:hover:bg-slate-800/80"
                     >

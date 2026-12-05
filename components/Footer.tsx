@@ -10,9 +10,10 @@ interface FooterProps {
   lang: Language;
   onOpenDocs: () => void;
   onOpenLegal: (tab: LegalSectionId) => void;
+  onOpenGlossary: () => void;
 }
 
-export function Footer({ lang, onOpenDocs, onOpenLegal }: FooterProps) {
+export function Footer({ lang, onOpenDocs, onOpenLegal, onOpenGlossary }: FooterProps) {
   const dict = DICTIONARY[lang];
 
   return (
@@ -53,6 +54,16 @@ export function Footer({ lang, onOpenDocs, onOpenLegal }: FooterProps) {
                 className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-renace rounded"
               >
                 {lang === "es" ? "Bases Legales" : "Legal Basis"}
+              </button>
+              <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={onOpenGlossary}
+                className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-synergy rounded text-synergy dark:text-emerald-400"
+              >
+                {lang === "es" ? "Glosario de Términos" : "Glossary"}
               </button>
             </div>
           </div>

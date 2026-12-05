@@ -1,17 +1,19 @@
 "use client";
 
 import { OFFICIAL_DOCUMENTS, type OfficialDocument } from "@/data/documents";
+import { GLOSSARY_ENTRIES } from "@/data/glossary";
 import { DICTIONARY, HERO_KPIS, type Language, type ViewMode } from "@/data/i18n";
-import { ArrowUpRight, BookOpen, Compass, ExternalLink, Eye, FileText, GitMerge } from "lucide-react";
+import { ArrowUpRight, BookA, BookOpen, Compass, ExternalLink, Eye, FileText, GitMerge } from "lucide-react";
 import { GlossaryTooltip } from "./GlossaryTooltip";
 
 interface HeroBentoProps {
   lang: Language;
   onSelectView: (view: ViewMode) => void;
   onOpenDoc: (docId?: OfficialDocument["id"]) => void;
+  onOpenGlossary: () => void;
 }
 
-export function HeroBento({ lang, onSelectView, onOpenDoc }: HeroBentoProps) {
+export function HeroBento({ lang, onSelectView, onOpenDoc, onOpenGlossary }: HeroBentoProps) {
   const dict = DICTIONARY[lang];
 
   return (
@@ -50,6 +52,18 @@ export function HeroBento({ lang, onSelectView, onOpenDoc }: HeroBentoProps) {
             <GlossaryTooltip termKey="GRADE" lang={lang} />
             <GlossaryTooltip termKey="EITI" lang={lang} />
             <GlossaryTooltip termKey="BEPS" lang={lang} />
+            <button
+              type="button"
+              onClick={onOpenGlossary}
+              className="ml-1 inline-flex items-center gap-1 rounded-full border border-synergy-border bg-synergy-soft px-2.5 py-0.5 text-[11px] font-bold text-synergy transition hover:bg-emerald-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-synergy dark:border-emerald-500/35 dark:bg-emerald-950/60 dark:text-emerald-300"
+            >
+              <BookA className="h-3 w-3" aria-hidden="true" />
+              <span>
+                {lang === "es"
+                  ? `Glosario completo (${GLOSSARY_ENTRIES.length})`
+                  : `Full glossary (${GLOSSARY_ENTRIES.length})`}
+              </span>
+            </button>
           </div>
 
           {/* Primary Action CTAs */}

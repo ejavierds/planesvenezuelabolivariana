@@ -1,7 +1,7 @@
 "use client";
 
 import { DICTIONARY, type Language, type ViewMode } from "@/data/i18n";
-import { BookOpen, Compass, FileText, GitMerge, Globe, Layers, Search } from "lucide-react";
+import { BookA, BookOpen, Compass, FileText, GitMerge, Globe, Layers, Search } from "lucide-react";
 
 interface NavbarDualProps {
   lang: Language;
@@ -10,6 +10,7 @@ interface NavbarDualProps {
   onChangeView: (view: ViewMode) => void;
   onOpenDocs: () => void;
   onOpenSearch: () => void;
+  onOpenGlossary: () => void;
 }
 
 export function NavbarDual({
@@ -19,6 +20,7 @@ export function NavbarDual({
   onChangeView,
   onOpenDocs,
   onOpenSearch,
+  onOpenGlossary,
 }: NavbarDualProps) {
   const dict = DICTIONARY[lang];
 
@@ -84,6 +86,16 @@ export function NavbarDual({
               <kbd className="hidden rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slateSubtle dark:bg-slate-800 dark:text-slate-400 md:inline">
                 Ctrl K
               </kbd>
+            </button>
+
+            {/* Glossary Button */}
+            <button
+              type="button"
+              onClick={onOpenGlossary}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-synergy-border bg-synergy-soft px-2.5 py-1.5 text-xs font-bold text-synergy shadow-sm transition hover:bg-emerald-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-synergy dark:border-emerald-500/40 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
+            >
+              <BookA className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{lang === "es" ? "Glosario" : "Glossary"}</span>
             </button>
 
             {/* Persistent Official PDFs Button */}

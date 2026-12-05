@@ -9,6 +9,7 @@ import { AudienceFilter } from "./AudienceFilter";
 import { DocumentHubModal } from "./DocumentHubModal";
 import { Footer } from "./Footer";
 import { GlobalSearchModal } from "./GlobalSearchModal";
+import { GlossaryModal } from "./GlossaryModal";
 import { HeroBento } from "./HeroBento";
 import { IntegrationLab } from "./IntegrationLab";
 import { LegalModal } from "./LegalModal";
@@ -26,6 +27,8 @@ export function AtlasPortal() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<LegalSectionId>("terms");
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [glossaryInitialQuery, setGlossaryInitialQuery] = useState("");
 
   const [isDark, setIsDark] = useState(false);
   const [fontScale, setFontScale] = useState<FontScale>("md");
@@ -108,6 +111,11 @@ export function AtlasPortal() {
     setLegalOpen(true);
   };
 
+  const handleOpenGlossary = (initialTerm = "") => {
+    setGlossaryInitialQuery(initialTerm);
+    setGlossaryOpen(true);
+  };
+
   return (
     <div className="bento-grid-bg min-h-screen flex flex-col">
       <a
@@ -134,6 +142,7 @@ export function AtlasPortal() {
         onChangeView={handleChangeView}
         onOpenDocs={() => handleOpenDocs()}
         onOpenSearch={() => setSearchOpen(true)}
+        onOpenGlossary={() => handleOpenGlossary()}
       />
 
       <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 space-y-8 px-3 py-6 sm:px-6 sm:py-8">
@@ -143,6 +152,7 @@ export function AtlasPortal() {
               lang={lang}
               onSelectView={handleChangeView}
               onOpenDoc={handleOpenDocs}
+              onOpenGlossary={() => handleOpenGlossary()}
             />
             <AudienceFilter
               lang={lang}
@@ -201,6 +211,7 @@ export function AtlasPortal() {
         lang={lang}
         onOpenDocs={() => handleOpenDocs()}
         onOpenLegal={handleOpenLegal}
+        onOpenGlossary={() => handleOpenGlossary()}
       />
 
       <DocumentHubModal
@@ -215,6 +226,7 @@ export function AtlasPortal() {
         lang={lang}
         onClose={() => setSearchOpen(false)}
         onSelectView={handleChangeView}
+        onOpenGlossary={(term) => handleOpenGlossary(term ?? "")}
       />
 
       <LegalModal
@@ -223,6 +235,13 @@ export function AtlasPortal() {
         lang={lang}
         onClose={() => setLegalOpen(false)}
         onOpenDocs={() => handleOpenDocs()}
+      />
+
+      <GlossaryModal
+        isOpen={glossaryOpen}
+        initialSearch={glossaryInitialQuery}
+        lang={lang}
+        onClose={() => setGlossaryOpen(false)}
       />
     </div>
   );
