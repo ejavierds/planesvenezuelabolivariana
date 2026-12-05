@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --border-glass: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-7t: #9f1239;
+  --accent-renace: #0369a1;
+  --accent-synergy: #047857;
+  --accent-amber: #b45309;
+  --font-scale: 1;
+}
+
+html.dark {
+  --bg-canvas: #0b1120;
+  --bg-glass: rgba(30, 41, 59, 0.86);
+  --border-glass: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-7t: #fb7185;
+  --accent-renace: #38bdf8;
+  --accent-synergy: #34d399;
+  --accent-amber: #fbbf24;
+}
+
+html.font-scale-sm {
+  font-size: 14.5px;
+}
+
+html.font-scale-md {
+  font-size: 16px;
+}
+
+html.font-scale-lg {
+  font-size: 18px;
+}
+
+html.high-contrast {
+  --bg-canvas: #ffffff;
+  --bg-glass: #ffffff;
+  --border-glass: #0f172a;
+  --text-primary: #000000;
+  --text-secondary: #1e293b;
+}
+
+html.dark.high-contrast {
+  --bg-canvas: #000000;
+  --bg-glass: #090d16;
+  --border-glass: #f8fafc;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+}
+
+.kpi-num {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+}
+
+.bento-grid-bg {
+  background-image:
+    radial-gradient(at 15% 15%, rgba(159, 18, 57, 0.06) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(3, 105, 161, 0.07) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(4, 120, 87, 0.05) 0px, transparent 55%);
+}
+
+html.dark .bento-grid-bg {
+  background-image:
+    radial-gradient(at 15% 15%, rgba(251, 113, 133, 0.09) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(56, 189, 248, 0.09) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(52, 211, 153, 0.07) 0px, transparent 55%);
+}
+
+/* Custom subtle range slider */
+input[type="range"].atlas-range {
+  accent-color: #0369a1;
+}
+
+html.dark input[type="range"].atlas-range {
+  accent-color: #38bdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
