@@ -47,7 +47,7 @@ export default function TwitterImage() {
               color: "#38BDF8",
             }}
           >
-            <span>ATLAS ESTRATÉGICO DUAL · 2025–2036</span>
+            <span>HORIZONTE ESTRATÉGICO · 2025–2036</span>
           </div>
           <div
             style={{

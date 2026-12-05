@@ -198,7 +198,7 @@ export const DICTIONARY: Record<Language, Dictionary> = {
   es: {
     portalTitle: "Venezuela Planificada en Revolución",
     portalSubtitle:
-      "Atlas Estratégico Dual: Ley Orgánica del Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036)",
+      "Ley Orgánica del Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036)",
     navViews: {
       dual: "Visión Dual (Inicio)",
       plan7t: "Plan de la Patria 7T (2025–2031)",
@@ -208,7 +208,7 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     docsButton: "Documentos Oficiales (PDF)",
     searchPlaceholder: "Buscar metas, cifras, pilares, transformaciones o siglas...",
     searchButton: "Buscar",
-    heroBadge: "Atlas Cívico Bento-Glass · Datos Oficiales Verificados",
+    heroBadge: "Datos Oficiales Verificados · Horizonte 2025–2036",
     heroSummary:
       "Explora de forma interactiva la arquitectura constitucional, territorial y social de la Ley Orgánica del Plan de la Patria 7T (2025–2031) en diálogo directo con el programa macroeconómico, fiscal y de reconstrucción del Plan Venezuela Renace (2026–2036).",
     heroAction7T: "Explorar Plan 7T",
@@ -232,7 +232,7 @@ export const DICTIONARY: Record<Language, Dictionary> = {
   en: {
     portalTitle: "Venezuela Planificada en Revolución",
     portalSubtitle:
-      "Dual Strategic Atlas: Organic Law of the Plan of the Homeland 7T (2025–2031) & Venezuela Renace Plan (2026–2036)",
+      "Organic Law of the Plan of the Homeland 7T (2025–2031) & Venezuela Renace Plan (2026–2036)",
     navViews: {
       dual: "Dual Vision (Home)",
       plan7t: "Plan of the Homeland 7T (2025–2031)",
@@ -242,7 +242,7 @@ export const DICTIONARY: Record<Language, Dictionary> = {
     docsButton: "Official Documents (PDF)",
     searchPlaceholder: "Search goals, metrics, pillars, transformations or acronyms...",
     searchButton: "Search",
-    heroBadge: "Bento-Glass Civic Atlas · Verified Official Data",
+    heroBadge: "Verified Official Data · 2025–2036 Horizon",
     heroSummary:
       "Interactively explore the constitutional, territorial, and social architecture of the Organic Law of the Plan of the Homeland 7T (2025–2031) alongside the macroeconomic, fiscal, and reconstruction program of the Venezuela Renace Plan (2026–2036).",
     heroAction7T: "Explore 7T Plan",

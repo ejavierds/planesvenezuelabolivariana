@@ -1,6 +1,6 @@
 # Venezuela Planificada en Revolución
 
-**Atlas Estratégico Dual:** *Ley Orgánica del Plan de la Patria de las 7 Grandes Transformaciones (2025–2031)* & *Plan Venezuela Renace: Programa Nacional para la Recuperación y la Prosperidad (2026–2036)*.
+*Ley Orgánica del Plan de la Patria de las 7 Grandes Transformaciones (2025–2031)* & *Plan Venezuela Renace: Programa Nacional para la Recuperación y la Prosperidad (2026–2036)*.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fejavierds%2Fplanesvenezuelabolivariana&project-name=planesvenezuelabolivariana&repository-name=planesvenezuelabolivariana)
 

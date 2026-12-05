@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 
 export const alt =
-  "Venezuela Planificada en Revolución — Atlas Estratégico Dual: Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036)";
+  "Venezuela Planificada en Revolución — Plan de la Patria 7T (2025–2031) & Plan Venezuela Renace (2026–2036)";
 export const size = {
   width: 1200,
   height: 630,
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
               color: "#0369A1",
             }}
           >
-            <span>ATLAS ESTRATÉGICO DUAL · 2025–2036</span>
+            <span>HORIZONTE ESTRATÉGICO · 2025–2036</span>
           </div>
           <div
             style={{
